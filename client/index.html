@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameShelf — Personal Game Library</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>GameShelf</h1>
+        <p>Track the games you play, finish, and keep in your backlog.</p>
+      </div>
+      <button id="addBtn" class="primary">Add game</button>
+    </header>
+
+    <nav id="tabs" class="tabs" aria-label="Filter by status"></nav>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Search title, genre, platform" aria-label="Search">
+      <select id="sortSelect" aria-label="Sort">
+        <option value="new">Newest first</option>
+        <option value="rating">Highest rated</option>
+        <option value="title">Title A–Z</option>
+      </select>
+    </div>
+
+    <div id="gamesList" class="shelf"></div>
+  </main>
+
+  <dialog id="gameDialog">
+    <form id="gameForm">
+      <h2 id="formTitle">Add game</h2>
+      <label class="wide">Title <input id="title" placeholder="e.g. Elden Ring" required></label>
+      <label>Platform <input id="platform" placeholder="e.g. PC, PS5, Switch" required></label>
+      <label>Genre <input id="genre" placeholder="e.g. Action RPG" required></label>
+      <label>Status
+        <select id="status">
+          <option>Backlog</option><option>Playing</option><option>Completed</option><option>Dropped</option>
+        </select>
+      </label>
+      <label>Rating (1–10) <input type="number" id="rating" min="1" max="10" step="any" value="8" required></label>
+      <p id="formError" class="form-error wide" role="alert"></p>
+      <div class="buttons wide">
+        <button type="button" id="cancelBtn">Cancel</button>
+        <button type="submit" class="primary">Save game</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
