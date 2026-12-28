@@ -1,0 +1,14 @@
+{
+  "name": "gameshelf-server",
+  "version": "1.0.0",
+  "description": "REST API backend for GameShelf game library tracker",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
